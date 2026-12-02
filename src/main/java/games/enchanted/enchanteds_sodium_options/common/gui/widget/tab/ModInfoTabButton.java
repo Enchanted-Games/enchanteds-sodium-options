@@ -2,24 +2,15 @@ package games.enchanted.enchanteds_sodium_options.common.gui.widget.tab;
 
 import games.enchanted.enchanteds_sodium_options.common.config.ConfigOptions;
 import games.enchanted.enchanteds_sodium_options.common.gui.widget.scroll.VideoOptionsList;
+import games.enchanted.enchanteds_sodium_options.common.util.InputUtil;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.TabButton;
+import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.components.tabs.TabManager;
 import net.minecraft.client.renderer.RenderPipelines;
 
-//? if minecraft: >= 26.2 {
-import net.minecraft.client.gui.components.tabs.MenuTabBar;
-//?}
-
-public class ModInfoTabButton
-    //? if minecraft: <= 26.1 {
-    /*extends TabButton
-    *///? } else {
-    extends MenuTabBar.MenuTabButton
-    //? }
-{
+public class ModInfoTabButton extends MenuTabBar.MenuTabButton {
     public static final int ICON_SIZE = 16;
     public static final int PADDING = 5;
 
@@ -45,7 +36,12 @@ public class ModInfoTabButton
         int right = this.getX() + this.getWidth() - iconSpace - PADDING;
         int bottom = this.getY() + this.getHeight();
 
-        output.acceptScrollingWithDefaultCenter(this.getMessage(), textLeft, right, textTop, bottom);
+        if(left > graphics.guiWidth() - 2 || right < 2) return;
+        output.acceptScrollingWithDefaultCenter(this.getMessage(), Math.max(0, textLeft), Math.min(graphics.guiWidth(), right), textTop, bottom);
+        if(InputUtil.shouldShowDebugWidgetBound()) {
+            graphics.outline(textLeft, textTop,  right - textLeft,  bottom - textTop, 0xffbfbfaa);
+            graphics.outline(textLeft - 15, textTop - 5,  right - textLeft + 30,  bottom - textTop + 10, -1);
+        }
 
         if(hasIcon) {
             graphics.blit(
