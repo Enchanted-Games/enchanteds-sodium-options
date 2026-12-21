@@ -3,7 +3,7 @@ id = "enchanteds_sodium_options"
 name = "Enchanted's Sodium Options"
 description = "Changes Sodium's video settings screen to match the style of vanilla screens better"
 group = "games.enchanted"
-version = "1.4.2"
+version = "1.4.3"
 license = "CC BY-NC 4.0"
 website_url = "https://github.com/Enchanted-Games/enchanteds-sodium-options"
 source_url = "https://github.com/Enchanted-Games/enchanteds-sodium-options"
@@ -23,6 +23,8 @@ deps.minecraft = "26.4.1"
 deps.sodium_compiled_against = "0.9.4"
 deps.sodium = "0.9.4+mc26.4"
 deps.iris = "1.12.5+26.4.1"
+
+publish.additionalVersions = "26.4"
 
 [fabric."26.4"]
 dep_str.minecraft = ">=26.4 <26.5"
