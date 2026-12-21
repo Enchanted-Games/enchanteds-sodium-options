@@ -28,9 +28,9 @@ stonecutter {
 
         // use fabric_remap as the loader for obfuscated minecraft versions (1.21.11 or below)
 
-        ver("26.3", "fabric", "neoforge")
+        ver("26.4", "fabric", "neoforge")
 
-        vcsVersion = "26.3-fabric"
+        vcsVersion = "26.4-fabric"
     }
 }
 

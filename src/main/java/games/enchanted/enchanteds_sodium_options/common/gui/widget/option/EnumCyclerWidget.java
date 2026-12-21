@@ -55,15 +55,15 @@ public class EnumCyclerWidget<T extends Enum<T>> extends Button implements Optio
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         this.extractDefaultSprite(graphics);
         this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
 
         if(this.isHovered() && Minecraft.getInstance().hasShiftDown() && this.isActive()) {
-            this.resetOverlay.extractRenderState(graphics, mouseX, mouseY, a);
+            this.resetOverlay.extractRenderState(graphics);
         }
 
-        if(this.isHoveredOrFocused()) {
+        if(this.isHovered() || this.isFocused()) {
             this.tooltipConsumer.submitTooltipContent(this.tooltipContent, this.isHovered(), this.isFocused(), this.getRectangle());
         }
     }

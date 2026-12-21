@@ -17,26 +17,26 @@ icon = "assets/enchanteds_sodium_options/icon.png"
 deps.fabric-loader = "0.20.0"
 dep_str.fabric-loader = ">=0.20.0"
 
-["26.3"]
-deps.minecraft = "26.3"
+["26.4"]
+deps.minecraft = "26.4.1"
 
-deps.sodium_compiled_against = "0.9.3"
-deps.sodium = "0.9.4-beta.2+mc26.3"
-deps.iris = "1.11.7+26.3"
+deps.sodium_compiled_against = "0.9.4"
+deps.sodium = "0.9.4+mc26.4"
+deps.iris = "1.12.5+26.4.1"
 
-[fabric."26.3"]
-dep_str.minecraft = ">=26.3 <26.4"
+[fabric."26.4"]
+dep_str.minecraft = ">=26.4 <26.5"
 
-deps.fabric-api = "0.161.0+26.3"
-dep_str.fabric-api = ">=0.161.0+26.3"
+deps.fabric-api = "0.170.0+26.4.1"
+dep_str.fabric-api = ">=0.170.0+26.4.1"
 
-deps.modmenu = "21.0.0"
+deps.modmenu = "22.0.0-rc.3"
 
 dep_str.sodium = ">=0.8.11 <0.9.5"
 
-[neoforge."26.3"]
-dep_str.minecraft = "[26.3,26.4)"
+[neoforge."26.4"]
+dep_str.minecraft = "[26.4,26.5)"
 
-deps.neoforge = "26.3.0.100"
+deps.neoforge = "26.4.1.3-beta"
 
 dep_str.sodium = "[0.8.11,0.9.5)"

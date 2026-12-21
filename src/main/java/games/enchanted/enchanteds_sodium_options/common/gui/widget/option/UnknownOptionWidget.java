@@ -5,13 +5,13 @@ import games.enchanted.enchanteds_sodium_options.common.mixin.accessor.sodium.Op
 import net.caffeinemc.mods.sodium.client.config.structure.Option;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -51,10 +51,10 @@ public class UnknownOptionWidget extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor, int i, int j, float f) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor) {
         guiGraphicsExtractor.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
-            SPRITES.get(this.option.isEnabled(), this.isHoveredOrFocused()),
+            GuiPipeline.TEXTURED,
+            SPRITES.get(this.option.isEnabled(), this.isHovered() || this.isFocused()),
             this.getX(),
             this.getY(),
             this.getWidth(),

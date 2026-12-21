@@ -65,14 +65,14 @@ public class IntegerSliderWidget extends AbstractSliderButton implements Abstrac
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
 
         if(this.isHovered() && Minecraft.getInstance().hasShiftDown() && this.isActive()) {
-            this.resetOverlay.extractRenderState(graphics, mouseX, mouseY, a);
+            this.resetOverlay.extractRenderState(graphics);
         }
 
-        if(this.isHoveredOrFocused()) {
+        if(this.isHovered() || this.isFocused()) {
             this.tooltipConsumer.submitTooltipContent(this.tooltipContent, this.isHovered(), this.isFocused(), this.getRectangle());
         }
     }
@@ -98,7 +98,7 @@ public class IntegerSliderWidget extends AbstractSliderButton implements Abstrac
         SteppedValidator validator = this.option.getSteppedValidator();
         int min = validator.min();
         int max = validator.max();
-        return Mth.clamp(((double) value - min) / (max - min), 0.0f, 1.0f);
+        return Math.clamp(((double) value - min) / (max - min), 0.0f, 1.0f);
     }
 
     private int getOptionValue() {

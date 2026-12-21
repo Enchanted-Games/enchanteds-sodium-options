@@ -9,10 +9,10 @@ import games.enchanted.enchanteds_sodium_options.common.util.ComponentUtil;
 import net.caffeinemc.mods.sodium.client.config.structure.BooleanOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -59,19 +59,19 @@ public class OnOffWidget extends Button implements OptionWidget<BooleanOption>, 
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         if(this.isActive()) {
             this.extractDefaultSprite(graphics);
         } else {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DISABLED_SPRITE, this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
+            graphics.blitSprite(GuiPipeline.TEXTURED, DISABLED_SPRITE, this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha));
         }
         this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
 
         if(this.isHovered() && Minecraft.getInstance().hasShiftDown() && this.isActive()) {
-            this.resetOverlay.extractRenderState(graphics, mouseX, mouseY, a);
+            this.resetOverlay.extractRenderState(graphics);
         }
 
-        if(this.isHoveredOrFocused()) {
+        if(this.isHovered() || this.isFocused()) {
             this.tooltipConsumer.submitTooltipContent(this.tooltipContent, this.isHovered(), this.isFocused(), this.getRectangle());
         }
     }

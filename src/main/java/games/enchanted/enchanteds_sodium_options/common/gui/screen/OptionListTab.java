@@ -24,11 +24,6 @@ public class OptionListTab implements Tab {
     }
 
     @Override
-    public Component getTabTitle() {
-        return this.title;
-    }
-
-    @Override
     public Component getTabExtraNarration() {
         return this.title;
     }

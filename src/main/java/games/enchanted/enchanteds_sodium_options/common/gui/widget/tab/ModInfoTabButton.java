@@ -5,10 +5,10 @@ import games.enchanted.enchanteds_sodium_options.common.gui.widget.scroll.VideoO
 import games.enchanted.enchanteds_sodium_options.common.util.InputUtil;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.components.tabs.TabManager;
-import net.minecraft.client.renderer.RenderPipelines;
 
 public class ModInfoTabButton extends MenuTabBar.MenuTabButton {
     public static final int ICON_SIZE = 16;
@@ -17,7 +17,7 @@ public class ModInfoTabButton extends MenuTabBar.MenuTabButton {
     final VideoOptionsList.ModInfo modInfo;
 
     public ModInfoTabButton(TabManager tabManager, Tab tab, int width, int height, VideoOptionsList.ModInfo modInfo) {
-        super(tabManager, tab, width, height);
+        super(tabManager, tab, width, height, modInfo.name());
         this.modInfo = modInfo;
     }
 
@@ -45,7 +45,7 @@ public class ModInfoTabButton extends MenuTabBar.MenuTabButton {
 
         if(hasIcon) {
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 this.modInfo.iconInfo().icon(),
                 left,
                 top + (this.isSelected() ? 4 : 6),

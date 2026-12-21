@@ -12,22 +12,17 @@ import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.components.tabs.TabManager;
 import net.minecraft.client.gui.components.tabs.TabNavigationBar;
 import net.minecraft.client.gui.layouts.Layout;
+import net.minecraft.client.gui.layouts.LinearLayout;
+import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-//? if minecraft: >= 26.2 {
 import net.minecraft.client.gui.components.tabs.MenuTabBar;
-import net.minecraft.client.gui.layouts.FrameLayout;
-//? }
 
-public class OptionListTabBar
-    //? if minecraft: <= 26.1 {
-    /*extends TabNavigationBar
-    *///? } else {
-    extends MenuTabBar
-    //? }
-{
+public class OptionListTabBar extends MenuTabBar {
     protected final int INLINE_MARGIN = 24;
     protected final int TAB_INLINE_PADDING = 10;
     protected final int MIN_TAB_WIDTH = 100;
@@ -37,28 +32,24 @@ public class OptionListTabBar
     protected int maxHorizontalScrollAmount = 0;
 
     public OptionListTabBar(int width, TabManager tabManager, Iterable<Tab> tabs) {
-        //? if minecraft: <= 26.1 {
-        /*super(width, tabManager, tabs);
-        *///? } else {
-        super(0, 0, width, 24, tabManager, createButtons(tabs, tabManager), ImmutableList.copyOf(tabs));
-        //? }
+        int height = 24;
+        super(0, 0, width, height, tabManager, createButtons(tabs, tabManager, width, height), Component.translatable("gui.enchanted_sodium_options.tab_bar.title"));
         for(TabButton tab : ((TabNavigationBarAccessor) this).enchanted_sodium_options$tabButtons()) {
-            tab.setTooltip(Tooltip.create(tab.tab().getTabTitle()));
+            tab.setTooltip(Tooltip.create(tab.tab().getTabExtraNarration()));
         }
     }
 
-    private static ImmutableList<TabButton> createButtons(Iterable<Tab> tabs, TabManager tabManager) {
-        ImmutableList.Builder<TabButton> tabButtonsBuilder = ImmutableList.builder();
+    private static Map<Align, TabGroup> createButtons(Iterable<Tab> tabs, TabManager tabManager, int width, int height) {
+        GroupBuilder groupBuilder = new GroupBuilder(tabManager, width, height);
 
         for(Tab tab : tabs) {
             if(tab instanceof OptionListTab optionListTab) {
-                tabButtonsBuilder.add(new ModInfoTabButton(tabManager, tab, 0, 24, optionListTab.getModInfo()));
+                groupBuilder.addTab(new ModInfoTabButton(tabManager, tab, 0, height, optionListTab.getModInfo()), tab);
             }
         }
 
-        return tabButtonsBuilder.build();
+        return groupBuilder.groups();
     }
-
 
 
     @Override
@@ -153,6 +144,17 @@ public class OptionListTabBar
 
         if (button.getX() + button.getWidth() > width - INLINE_MARGIN) {
             this.setHorizontalScrollAmount(this.horizontalScrollAmount + (button.getX() + button.getWidth() - (width - INLINE_MARGIN)));
+        }
+    }
+
+
+    protected static class GroupBuilder extends TabNavigationBar.Builder {
+        protected GroupBuilder(TabManager tabManager, int width, int height) {
+            super(tabManager, 0, 0, width, height, LinearLayout.Orientation.HORIZONTAL);
+        }
+
+        protected Map<TabNavigationBar.Align, TabNavigationBar.TabGroup> groups() {
+            return this.groups;
         }
     }
 }

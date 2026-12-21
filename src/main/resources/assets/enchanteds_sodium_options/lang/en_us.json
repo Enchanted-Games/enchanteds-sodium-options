@@ -27,6 +27,7 @@
   "gui.enchanted_sodium_options.option.collapse_sodium_options.tooltip": "Whether Sodium's options should be collapsed into a submenu if the collapse threshold is met.\nThis does not apply until you close and re-open the video settings screen.",
 
   "gui.enchanted_sodium_options.group.more": "More",
+  "gui.enchanted_sodium_options.tab_bar.title": "Mod option group tabs",
 
   "gui.enchanted_sodium_options.unknown_option": "Unknown: %s",
   "gui.enchanted_sodium_options.unknown_option.tooltip.1": "Report this to Enchanted's Sodium Options!! Do not report this issue to Sodium, %s, or any other mod!",

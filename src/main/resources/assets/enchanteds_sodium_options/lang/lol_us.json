@@ -21,6 +21,7 @@
   "gui.enchanted_sodium_options.option.collapse_sodium_options.tooltip": "weater sodium's optiunz shoud b colapsed into a submenu if da colapse trashold is met...\ndis dus not aply until u clos n re-open da vijeo setinz screen.",
 
   "gui.enchanted_sodium_options.group.more": "Mor scwatches!!",
+  "gui.enchanted_sodium_options.tab_bar.title": "Mod option group tabs",
 
   "gui.enchanted_sodium_options.unknown_option": "unknown thingy: %s",
   "gui.enchanted_sodium_options.unknown_option.tooltip.1": "pls report to enchanted's sodum options!!!! do not reprot dis isu to sodium, %s, or any other modifciaton!!!!",

@@ -11,7 +11,7 @@ public class InputUtil {
     }
 
     public static InputConstants.Key getKey(int key, int scancode) {
-        return InputConstants.getKey(new KeyEvent(key, scancode, 0));
+        return InputConstants.getKey(new KeyEvent(key, scancode, 0, true));
     }
 
     public static boolean shouldShowDebugWidgetBound() {

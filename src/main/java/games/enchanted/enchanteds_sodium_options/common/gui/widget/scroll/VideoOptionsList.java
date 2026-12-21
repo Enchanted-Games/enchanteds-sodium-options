@@ -8,12 +8,12 @@ import net.caffeinemc.mods.sodium.client.gui.ColorTheme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -26,6 +26,9 @@ import java.util.function.Consumer;
 public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptionsList.Entry> {
     public static final Identifier INWORLD_PADDING_SEPARATOR = Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/inworld_padding_separator.png");
     public static final Identifier PADDING_SEPARATOR = Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "textures/gui/padding_separator.png");
+
+    private static final Identifier VANILLA_INWORLD_HEADER_SEPARATOR = Identifier.withDefaultNamespace("textures/gui/inworld_header_separator.png");
+    private static final Identifier VANILLA_INWORLD_FOOTER_SEPARATOR = Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png");
 
     public static final Identifier LIST_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/menu_list_background.png");
     public static final Identifier INWORLD_LIST_BACKGROUND = Identifier.withDefaultNamespace("textures/gui/inworld_menu_list_background.png");
@@ -163,7 +166,7 @@ public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptions
         int paddedY = this.getY() - this.topPadding;
 
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             notInWorld ? (useTabs ? MENU_BACKGROUND : LIST_BACKGROUND) : (useTabs ? INWORLD_MENU_BACKGROUND : INWORLD_LIST_BACKGROUND),
             this.getX(),
             paddedY,
@@ -182,9 +185,9 @@ public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptions
         int paddingSeparatorHeight = 1;
 
         if(!useTabs) {
-            Identifier headerSeparator = notInWorld ? Screen.HEADER_SEPARATOR : Screen.INWORLD_HEADER_SEPARATOR;
+            Identifier headerSeparator = notInWorld ? Screen.HEADER_SEPARATOR : VANILLA_INWORLD_HEADER_SEPARATOR;
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 headerSeparator,
                 this.getX(),
                 paddedY - 2,
@@ -200,7 +203,7 @@ public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptions
         if(this.topPadding > 0) {
             Identifier paddingSeparator = notInWorld ? PADDING_SEPARATOR : INWORLD_PADDING_SEPARATOR;
             graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 paddingSeparator,
                 this.getX(),
                 this.getY() - 1,
@@ -213,9 +216,9 @@ public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptions
             );
         }
 
-        Identifier footerSeparator = notInWorld ? Screen.FOOTER_SEPARATOR : Screen.INWORLD_FOOTER_SEPARATOR;
+        Identifier footerSeparator = notInWorld ? Screen.FOOTER_SEPARATOR : VANILLA_INWORLD_FOOTER_SEPARATOR;
         graphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             footerSeparator,
             this.getX(),
             this.getBottom(),
@@ -329,7 +332,7 @@ public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptions
         @Override
         void updateNarration(NarrationElementOutput output) {
             List<? extends NarratableEntry> narratableChildren = this.narratableChildren();
-            Screen.NarratableSearchResult result = Screen.findNarratableWidget(narratableChildren, this.lastNarratable);
+            Screen.NarratableSearchResult result = Screen.findNarratableWidget(narratableChildren, this.lastNarratable, output.narrationTrigger());
             if (result == null) return;
 
             if (result.priority().isTerminal()) {
@@ -361,12 +364,12 @@ public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptions
 
             this.child.setX(this.getContentX());
             this.child.setY(this.getContentYMiddle() - this.child.getHeight() / 2);
-            this.child.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            this.child.extractRenderState(graphics);
 
             if(this.secondChild == null) return;
             this.secondChild.setX(this.getContentRight() - this.secondChild.getWidth());
             this.secondChild.setY(this.getContentYMiddle() - this.secondChild.getHeight() / 2);
-            this.secondChild.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            this.secondChild.extractRenderState(graphics);
         }
 
         @Override
@@ -433,7 +436,7 @@ public class VideoOptionsList extends VerticalScrollContainerWidget<VideoOptions
 
             if(hasIcon) {
                 graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     this.icon,
                     this.getContentX(),
                     this.getContentY() - (iconSize / 4),

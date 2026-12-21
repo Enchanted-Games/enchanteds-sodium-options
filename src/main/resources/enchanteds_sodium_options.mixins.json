@@ -1,21 +1,20 @@
 {
-  "required": true,
-  "minVersion": "0.8",
-  "package": "games.enchanted.enchanteds_sodium_options.common.mixin",
-  "compatibilityLevel": "JAVA_${java_ver}",
-  "mixins": [
-  ],
-  "client": [
-    "AbstractSliderButtonMixin",
-    "AbstractWidgetMixin",
-    "accessor.ScreenAccessor",
-    "accessor.TabNavigationBarAccessor",
-    "accessor.sodium.OptionAccessor",
-    "sodium.VideoSettingsScreenMixin",
-    "widget.TabButtonMixin",
-    "widget.TabNavigationBarMixin"
-  ],
-  "injectors": {
-    "defaultRequire": 1
+    "required": true,
+    "minVersion": "0.8",
+    "package": "games.enchanted.enchanteds_sodium_options.common.mixin",
+    "compatibilityLevel": "JAVA_${java_ver}",
+    "mixins": [
+    ],
+    "client": [
+        "AbstractSliderButtonMixin",
+        "AbstractWidgetMixin",
+        "accessor.ScreenAccessor",
+        "accessor.TabNavigationBarAccessor",
+        "accessor.sodium.OptionAccessor",
+        "sodium.VideoSettingsScreenMixin",
+        "widget.TabButtonMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
   }
 }

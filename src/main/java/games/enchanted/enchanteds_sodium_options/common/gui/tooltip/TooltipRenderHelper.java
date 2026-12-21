@@ -2,11 +2,10 @@ package games.enchanted.enchanteds_sodium_options.common.gui.tooltip;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import games.enchanted.enchanteds_sodium_options.common.ModConstants;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -17,7 +16,7 @@ public class TooltipRenderHelper {
     static final Identifier TOOLTIP_BACKGROUND = Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, "tooltip/background");
     static final int BODY_COLOUR = 0xffd8d8da;
 
-    public static void renderTooltip(TooltipRenderState state, Font font, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public static void renderTooltip(TooltipRenderState state, Font font, GuiGraphicsExtractor graphics) {
         List<FormattedCharSequence> bodyLines = state.content().getSplitBody(font, state.width() - (state.padding() * 2));
         Component impactText = state.content().getPerformanceImpact();
 
@@ -33,14 +32,9 @@ public class TooltipRenderHelper {
             effectiveHeight - TooltipRenderUtil.PADDING_TOP - TooltipRenderUtil.PADDING_BOTTOM,
             null
         );
-        if(InputConstants.isKeyDown(
-            //? if minecraft: <= 26.2 {
-            /*Minecraft.getInstance().getWindow(),
-             *///? }
-            InputConstants.KEY_RSHIFT
-        )) {
+        if(InputConstants.isKeyDown(InputConstants.KEY_RSHIFT)) {
             graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 TOOLTIP_BACKGROUND,
                 state.x(),
                 state.y(),
